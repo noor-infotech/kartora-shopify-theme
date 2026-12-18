@@ -1,5 +1,7 @@
 # Kartora — Shopify Theme
 
+![Kartora preview](preview.png)
+
 A fast, clean **Shopify Online Store 2.0** theme for Indian D2C brands and
 small stores, by [Noor Infotech & Software Solutions](https://noorinfotech.co.in),
 Malegaon, India.
