@@ -1,0 +1,33 @@
+<section class="section">
+  <h1 class="section__heading">{{ 'general.cart' | t }}</h1>
+  {%- if cart.item_count == 0 -%}
+    <p>{{ 'general.your_cart_is_empty' | t }}</p>
+    <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post">
+      {%- for item in cart.items -%}
+        <div class="cart-item">
+          <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" width="80" height="80" loading="lazy">
+          <div style="flex:1">
+            <p><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+            <p>{{ item.variant.title }}</p>
+            <label>{{ 'general.quantity' | t }}
+              <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" style="width:70px">
+            </label>
+            <a href="{{ item.url_to_remove }}">Remove</a>
+          </div>
+          <strong>{{ item.final_line_price | money }}</strong>
+        </div>
+      {%- endfor -%}
+      <p>{{ 'general.subtotal' | t }}: <strong>{{ cart.total_price | money }}</strong></p>
+      <button type="submit" name="update" class="button button--outline">Update cart</button>
+      <button type="submit" name="checkout" class="button button--accent">{{ 'general.checkout' | t }}</button>
+    </form>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Main cart",
+  "settings": []
+}
+{% endschema %}
