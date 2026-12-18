@@ -1,0 +1,5 @@
+<section class="section"><h1 class="section__heading">Account</h1>
+<p>{{ customer.name }} — {{ customer.email }}</p>
+<p><a href="{{ routes.account_addresses_url }}">Addresses</a> · <a href="{{ routes.account_logout_url }}">Log out</a></p>
+{% for order in customer.orders %}<p><a href="{{ order.customer_url }}">{{ order.name }}</a> — {{ order.total_price | money }}</p>{% endfor %}
+</section>
