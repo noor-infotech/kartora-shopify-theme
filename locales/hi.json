@@ -1,0 +1,24 @@
+{
+  "general": {
+    "skip_to_content": "सामग्री पर जाएँ",
+    "search": "खोजें",
+    "cart": "कार्ट",
+    "menu": "मेनू",
+    "close": "बंद करें",
+    "add_to_cart": "कार्ट में डालें",
+    "sold_out": "स्टॉक खत्म",
+    "sale": "सेल",
+    "view_all": "सभी देखें",
+    "quantity": "मात्रा",
+    "subtotal": "उप-योग",
+    "checkout": "चेकआउट",
+    "continue_shopping": "खरीदारी जारी रखें",
+    "your_cart_is_empty": "आपकी कार्ट खाली है",
+    "subscribe": "सदस्यता लें",
+    "send": "भेजें",
+    "name": "नाम",
+    "email": "ईमेल",
+    "phone": "फ़ोन",
+    "message": "संदेश"
+  }
+}
