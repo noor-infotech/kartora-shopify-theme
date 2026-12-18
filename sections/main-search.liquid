@@ -1,0 +1,29 @@
+<section class="section">
+  <h1 class="section__heading">{{ 'general.search_results' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'general.search' | t }}">
+    <button type="submit" class="button">{{ 'general.search' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    {% paginate search.results by 24 %}
+      <div class="grid grid--products" style="margin-top:24px">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- else -%}
+            <article class="product-card"><h3 class="product-card__title"><a href="{{ item.url }}">{{ item.title }}</a></h3></article>
+          {%- endif -%}
+        {%- else -%}
+          <p>{{ 'general.no_results' | t }}</p>
+        {%- endfor -%}
+      </div>
+      {% render 'pagination', paginate: paginate %}
+    {% endpaginate %}
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Main search",
+  "settings": []
+}
+{% endschema %}
