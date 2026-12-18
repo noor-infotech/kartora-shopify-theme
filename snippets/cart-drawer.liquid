@@ -1,0 +1,29 @@
+<div class="cart-drawer" id="CartDrawer" hidden role="dialog" aria-modal="true" aria-label="{{ 'general.cart' | t }}">
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel">
+    <div class="cart-drawer__header">
+      <h2>{{ 'general.cart' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)</h2>
+      <button type="button" class="icon-button" data-cart-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    </div>
+    <div class="cart-drawer__items" data-cart-items>
+      {%- if cart.item_count == 0 -%}
+        <p>{{ 'general.your_cart_is_empty' | t }}</p>
+      {%- else -%}
+        {%- for item in cart.items -%}
+          <div class="cart-item">
+            <img src="{{ item.image | image_url: width: 120 }}" alt="{{ item.title | escape }}" width="60" height="60" loading="lazy">
+            <div>
+              <p><a href="{{ item.url }}">{{ item.product.title }}</a></p>
+              <p>{{ item.quantity }} × {{ item.final_price | money }}</p>
+            </div>
+            <strong>{{ item.final_line_price | money }}</strong>
+          </div>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    <div class="cart-drawer__footer">
+      <p>{{ 'general.subtotal' | t }}: <strong data-cart-subtotal>{{ cart.total_price | money }}</strong></p>
+      <a class="button button--accent button--full" href="{{ routes.cart_url }}">{{ 'general.checkout' | t }}</a>
+    </div>
+  </div>
+</div>
