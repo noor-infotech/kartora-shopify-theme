@@ -1,0 +1,3 @@
+<section class="section"><h1 class="section__heading">Addresses</h1>
+{% for address in customer.addresses %}<div class="card">{{ address | format_address }}</div>{% endfor %}
+</section>
