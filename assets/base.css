@@ -1,0 +1,91 @@
+/* Kartora base styles — original, dependency-free */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(16px * var(--font-scale,1))}
+body{margin:0;background:var(--color-background);color:var(--color-text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",sans-serif;
+  line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.page-width{max-width:var(--page-width);margin:0 auto;padding:0 20px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--color-text);color:#fff;padding:8px 16px;z-index:100}
+.skip-link:focus{left:8px;top:8px}
+:focus-visible{outline:2px solid var(--color-primary);outline-offset:2px}
+.button{display:inline-block;background:var(--color-primary);color:#fff;border:0;cursor:pointer;
+  padding:13px 28px;border-radius:var(--button-radius);font-weight:700;font-size:15px;text-decoration:none;text-align:center}
+.button--accent{background:var(--color-accent)}
+.button--outline{background:transparent;color:var(--color-text);border:1px solid currentColor}
+.button--full{width:100%}
+.icon-button{background:none;border:0;cursor:pointer;color:inherit;padding:6px}
+.badge{background:var(--color-accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+/* Announcement + header */
+.announcement-bar{background:var(--color-text);color:#fff;text-align:center;padding:8px 16px;font-size:13px;font-weight:600}
+.site-header{position:sticky;top:0;background:var(--color-background);border-bottom:1px solid #e5e8f0;z-index:50}
+.site-header__inner{display:flex;align-items:center;gap:24px;padding:14px 20px;max-width:var(--page-width);margin:0 auto}
+.site-header__logo{font-size:22px;font-weight:800;text-decoration:none;letter-spacing:-.5px}
+.site-nav{display:flex;gap:22px;margin-left:auto}
+.site-nav a{text-decoration:none;font-weight:600;font-size:15px}
+.site-header__icons{display:flex;gap:6px;margin-left:auto;align-items:center}
+.site-nav + .site-header__icons{margin-left:0}
+.cart-count{background:var(--color-accent);color:#fff;border-radius:999px;font-size:11px;font-weight:700;padding:1px 7px;vertical-align:top}
+.menu-toggle{display:none}
+@media(max-width:749px){
+  .menu-toggle{display:block}
+  .site-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--color-background);padding:16px 20px;border-bottom:1px solid #e5e8f0}
+  .site-nav.is-open{display:flex}
+}
+/* Sections */
+.section{padding:56px 0}
+.section__heading{font-size:32px;line-height:1.15;letter-spacing:-.5px;margin:0 0 12px}
+.section__subtext{color:#5a6378;max-width:560px}
+.hero{background:var(--color-muted);border-radius:20px;padding:64px 40px;text-align:center;margin-top:24px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-1px;margin:0 0 16px}
+.hero__buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.grid{display:grid;gap:20px}
+.grid--products{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.grid--3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.product-card{background:#fff;border:1px solid #e5e8f0;border-radius:14px;padding:14px}
+.product-card__media img{border-radius:10px;aspect-ratio:1;object-fit:cover;width:100%}
+.product-card__title{font-size:16px;margin:12px 0 4px}
+.product-card__title a{text-decoration:none}
+.price{font-weight:700}
+.price__compare{color:#8a93a8;font-weight:400;margin-left:6px}
+.image-with-text{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.image-with-text img{border-radius:16px}
+@media(max-width:749px){.image-with-text{grid-template-columns:1fr}}
+.card{background:var(--color-muted);border-radius:14px;padding:24px}
+.stars{color:#ffb900;display:flex;gap:2px}
+.faq details{border-bottom:1px solid #e5e8f0;padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700}
+.logo-list{display:flex;gap:36px;flex-wrap:wrap;align-items:center;justify-content:center;opacity:.75}
+.logo-list img{max-height:40px;width:auto}
+.newsletter{background:var(--color-text);color:#fff;border-radius:20px;padding:48px 32px;text-align:center}
+.newsletter form{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+input[type=email],input[type=text],input[type=search],input[type=password],input[type=tel],textarea,select{
+  padding:12px 14px;border:1px solid #c9d0e0;border-radius:10px;font:inherit;background:#fff;color:var(--color-text)}
+/* Product */
+.product{display:grid;grid-template-columns:1fr 1fr;gap:48px;padding:40px 0}
+@media(max-width:749px){.product{grid-template-columns:1fr}}
+.product__media img{border-radius:16px;width:100%}
+.variant-picker{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.variant-picker label{border:1px solid #c9d0e0;border-radius:999px;padding:8px 18px;cursor:pointer;font-weight:600}
+.variant-picker input{position:absolute;opacity:0}
+.variant-picker input:checked + span{color:var(--color-primary)}
+.variant-picker label:has(input:checked){border-color:var(--color-primary);background:var(--color-muted)}
+.quantity{display:inline-flex;align-items:center;border:1px solid #c9d0e0;border-radius:999px}
+.quantity button{background:none;border:0;padding:10px 16px;cursor:pointer;font-size:16px}
+.quantity input{width:48px;text-align:center;border:0;font:inherit}
+/* Cart */
+.cart-item{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid #e5e8f0}
+.cart-item img{border-radius:8px}
+.cart-drawer{position:fixed;inset:0;z-index:90}
+.cart-drawer__overlay{position:absolute;inset:0;background:rgba(16,27,58,.5)}
+.cart-drawer__panel{position:absolute;right:0;top:0;bottom:0;width:min(420px,92vw);background:#fff;padding:24px;overflow:auto}
+.cart-drawer__header{display:flex;justify-content:space-between;align-items:center}
+.pagination{display:flex;gap:14px;justify-content:center;padding:28px 0}
+/* Footer */
+.site-footer{background:var(--color-text);color:#c7cede;margin-top:72px}
+.site-footer a{color:#fff;text-decoration:none}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding:56px 0 36px}
+@media(max-width:749px){.footer-grid{grid-template-columns:1fr 1fr}}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.15);padding:18px 0;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.password-page{text-align:center;padding:80px 20px}
