@@ -1,0 +1,10 @@
+{%- comment -%} Usage: {% render 'price', product: product %} {%- endcomment -%}
+<span class="price">
+  {%- if product.compare_at_price > product.price -%}
+    <span class="price__sale">{{ product.price | money }}</span>
+    <s class="price__compare">{{ product.compare_at_price | money }}</s>
+    <span class="badge badge--sale">{{ 'general.sale' | t }}</span>
+  {%- else -%}
+    {{ product.price | money }}
+  {%- endif -%}
+</span>
