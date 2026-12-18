@@ -1,0 +1,57 @@
+<section class="product" data-product>
+  <div class="product__media">
+    {%- if product.featured_image -%}
+      <img src="{{ product.featured_image | image_url: width: 1200 }}" alt="{{ product.featured_image.alt | escape }}"
+           width="1200" height="{{ 1200 | divided_by: product.featured_image.aspect_ratio | round }}">
+    {%- else -%}{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}{%- endif -%}
+    <div class="grid grid--3" style="margin-top:14px">
+      {%- for image in product.images offset: 1 limit: 3 -%}
+        <img src="{{ image | image_url: width: 400 }}" alt="{{ image.alt | escape }}" width="400"
+             height="{{ 400 | divided_by: image.aspect_ratio | round }}" loading="lazy" style="border-radius:10px">
+      {%- endfor -%}
+    </div>
+  </div>
+  <div>
+    <h1 class="section__heading">{{ product.title }}</h1>
+    {% render 'price', product: product %}
+    <div class="section__subtext">{{ product.description }}</div>
+    {% form 'product', product %}
+      <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset style="border:0;padding:0;margin:16px 0">
+            <legend><strong>{{ option.name }}</strong></legend>
+            <div class="variant-picker">
+              {%- for value in option.values -%}
+                <label>
+                  <input type="radio" name="option-{{ option.position }}" value="{{ value | escape }}"
+                    {% if option.selected_value == value %}checked{% endif %}>
+                  <span>{{ value }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+      <p>
+        <label for="Quantity-{{ section.id }}">{{ 'general.quantity' | t }}</label><br>
+        <span class="quantity" data-quantity>
+          <button type="button" data-quantity="minus" aria-label="Decrease">−</button>
+          <input type="number" name="quantity" id="Quantity-{{ section.id }}" value="1" min="1">
+          <button type="button" data-quantity="plus" aria-label="Increase">+</button>
+        </span>
+      </p>
+      <button type="submit" class="button button--accent button--full" {% unless product.available %}disabled{% endunless %}>
+        {%- if product.available -%}{{ 'general.add_to_cart' | t }}{%- else -%}{{ 'general.sold_out' | t }}{%- endif -%}
+      </button>
+      {{ form | payment_button }}
+    {% endform %}
+  </div>
+</section>
+<script type="application/json" data-product-json>{{ product | json }}</script>
+{% schema %}
+{
+  "name": "Main product",
+  "settings": []
+}
+{% endschema %}
