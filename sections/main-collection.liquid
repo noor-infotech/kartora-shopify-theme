@@ -1,0 +1,40 @@
+<section class="section">
+  <h1 class="section__heading">{{ collection.title }}</h1>
+  {%- if collection.description != blank -%}<div class="section__subtext">{{ collection.description }}</div>{%- endif -%}
+  <p>{{ 'general.products_count' | t: count: collection.products_count }}</p>
+  <form method="get">
+    <label for="SortBy">{{ 'general.sort_by' | t }}</label>
+    <select name="sort_by" id="SortBy" onchange="this.form.submit()">
+      {%- for option in collection.sort_options -%}
+        <option value="{{ option.value }}" {% if option.value == collection.sort_by %}selected{% endif %}>{{ option.name }}</option>
+      {%- endfor -%}
+    </select>
+  </form>
+  {% paginate collection.products by section.settings.products_per_page %}
+    <div class="grid grid--products" style="margin-top:24px">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <p>{{ 'general.no_results' | t }}</p>
+      {%- endfor -%}
+    </div>
+    {% render 'pagination', paginate: paginate %}
+  {% endpaginate %}
+</section>
+{% schema %}
+{
+  "name": "Main collection",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "label": "Products per page",
+      "min": 8,
+      "max": 48,
+      "step": 4,
+      "unit": "",
+      "default": 24
+    }
+  ]
+}
+{% endschema %}
