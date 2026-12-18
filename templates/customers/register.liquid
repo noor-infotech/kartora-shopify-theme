@@ -1,0 +1,6 @@
+<section class="section"><h1 class="section__heading">Create account</h1>
+{% form 'create_customer' %}{{ form.errors | default_errors }}
+<p><label>Email<br><input type="email" name="customer[email]" required></label></p>
+<p><label>Password<br><input type="password" name="customer[password]"></label></p>
+<button type="submit" class="button">Create account</button>
+{% endform %}</section>
