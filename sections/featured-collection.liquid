@@ -1,0 +1,48 @@
+<section class="section">
+  <h2 class="section__heading">{{ section.settings.heading }}</h2>
+  <div class="grid grid--products">
+    {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+      {% render 'product-card', product: product %}
+    {%- else -%}
+      {%- for i in (1..4) -%}
+        <article class="product-card">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}<h3 class="product-card__title">Sample product</h3><span class="price">₹999</span></article>
+      {%- endfor -%}
+    {%- endfor -%}
+  </div>
+  {%- if section.settings.collection -%}
+    <p style="text-align:center;margin-top:28px"><a class="button button--outline" href="{{ section.settings.collection.url }}">{{ 'general.view_all' | t }}</a></p>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Featured products"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "unit": "",
+      "default": 4
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured collection"
+    }
+  ]
+}
+{% endschema %}
