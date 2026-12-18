@@ -1,0 +1,34 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "search": "Search",
+    "cart": "Cart",
+    "menu": "Menu",
+    "close": "Close",
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "sale": "Sale",
+    "view_all": "View all",
+    "from": "From",
+    "quantity": "Quantity",
+    "subtotal": "Subtotal",
+    "checkout": "Checkout",
+    "continue_shopping": "Continue shopping",
+    "your_cart_is_empty": "Your cart is empty",
+    "newsletter_email": "Email address",
+    "subscribe": "Subscribe",
+    "send": "Send",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "page_not_found": "Page not found",
+    "search_results": "Search results",
+    "no_results": "No results found",
+    "sort_by": "Sort by",
+    "products_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    }
+  }
+}
