@@ -1,0 +1,56 @@
+<section class="section">
+  <h2 class="section__heading" style="text-align:center">{{ section.settings.heading }}</h2>
+  <div class="grid grid--3">
+    {%- for block in section.blocks -%}
+      <figure class="card" {{ block.shopify_attributes }}>
+        <div class="stars">{%- for i in (1..5) -%}{% render 'icon', name: 'star' %}{%- endfor -%}</div>
+        <blockquote>{{ block.settings.quote }}</blockquote>
+        <figcaption><strong>{{ block.settings.author }}</strong>{% if block.settings.role != blank %} — {{ block.settings.role }}{% endif %}</figcaption>
+      </figure>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What our customers say"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "Quote",
+          "default": "<p>Great quality and fast delivery.</p>"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Author",
+          "default": "Priya, Mumbai"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "Role / city",
+          "default": ""
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials"
+    }
+  ]
+}
+{% endschema %}
